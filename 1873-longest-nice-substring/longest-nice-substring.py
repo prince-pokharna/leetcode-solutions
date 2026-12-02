@@ -1,21 +1,20 @@
 class Solution:
     def longestNiceSubstring(self, s: str) -> str:
-
-        if len(s) < 2:
-            return ""
-
-        chars = set(s)
+        res  = ""
 
         for i in range(len(s)):
-            ch = s[i]
+            for j in range(i+1 , len(s) + 1):
+                sub = s[i:j]
+                seen = set(sub)
 
-            if ch.swapcase() not in chars:
-                left = self.longestNiceSubstring(s[:i])
-                right = self.longestNiceSubstring(s[i+1:])
+                nice = True
 
-                if len(left) >= len(right):
-                    return left
-                else:
-                    return right
+                for ch in sub :
+                    if ch.swapcase() not in seen :
+                        nice = False
+                        break
 
-        return s
+                if nice and len(sub) > len(res):
+                    res = sub
+        return res
+        
