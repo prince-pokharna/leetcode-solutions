@@ -1,14 +1,12 @@
-class Solution(object):
-    def isPalindrome(self, s):
-        
-        cleaned=""
+class Solution:
+    def isPalindrome(self, s: str) -> bool:
+        new_s = ""
 
-        for i in s.lower():
-            if i.isalnum():
-                cleaned += i
+        for ch in s.lower() :
+            if "a" <= ch <= "z" or "A" <= ch <= "Z" or "0" <= ch <= "9":
+                new_s += ch
 
-        if cleaned[:] == cleaned[::-1]:
+        if new_s[::] == new_s[::-1]:
             return True
-        else :
-            return False
 
+        return False
