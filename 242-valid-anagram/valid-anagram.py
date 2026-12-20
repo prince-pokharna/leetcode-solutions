@@ -1,14 +1,12 @@
-class Solution(object):
-    def isAnagram(self, s, t):
-        if(len(s) != len(t)):
-            return False
+class Solution:
+    def isAnagram(self, s: str, t: str) -> bool:
+        freq1 = {}
+        freq2 = {}
 
-        freq = {}
+        for ch in s :
+            freq1[ch] = freq1.get(ch,0) + 1
 
-        for x in s :
-            freq[x] = freq.get(x, 0) + 1
+        for ch in t :
+            freq2[ch] = freq2.get(ch,0) + 1 
 
-        for y in t :
-            freq[y] = freq.get(y, 0) - 1
-        
-        return all(value == 0 for value in freq.values())
+        return freq1 == freq2
